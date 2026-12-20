@@ -17,7 +17,7 @@
 package org.parboiled2
 
 import org.parboiled2.support.hlist.{HList, HNil}
-import utest.{intercept, *}
+import utest.{assertThrows, *}
 
 object ValueStackSpec extends TestSuite {
 
@@ -34,7 +34,7 @@ object ValueStackSpec extends TestSuite {
         push(3.0)
         size ==> 3
         toList ==> List[Any](42, "yes", 3.0)
-        intercept[ValueStackOverflowException] {
+        assertThrows[ValueStackOverflowException] {
           push("overflow")
         }
       })
@@ -43,13 +43,13 @@ object ValueStackSpec extends TestSuite {
         pushAll(42 :: "yes" :: 4.5 :: HNil)
         size ==> 3
         toHList[HList]() ==> 42 :: "yes" :: 4.5 :: HNil
-        intercept[ValueStackOverflowException] {
+        assertThrows[ValueStackOverflowException] {
           pushAll("overflow" :: HNil)
         }
-        intercept[IllegalArgumentException] {
+        assertThrows[IllegalArgumentException] {
           toHList[HList](start = -1)
         }
-        intercept[IllegalArgumentException] {
+        assertThrows[IllegalArgumentException] {
           toHList[HList](start = 1, end = 0)
         }
       })
@@ -58,13 +58,13 @@ object ValueStackSpec extends TestSuite {
         pushAll(1 :: 2 :: 3 :: HNil)
         insert(2, 1.5)
         toList ==> List(1, 1.5, 2, 3)
-        intercept[IllegalArgumentException] {
+        assertThrows[IllegalArgumentException] {
           insert(-1, 0)
         }
-        intercept[ValueStackOverflowException] {
+        assertThrows[ValueStackOverflowException] {
           insert(2, 0)
         }
-        intercept[ValueStackUnderflowException] {
+        assertThrows[ValueStackUnderflowException] {
           insert(5, 0)
         }
       })
@@ -77,7 +77,7 @@ object ValueStackSpec extends TestSuite {
         toList ==> List(1)
         pop() ==> 1
         assert(isEmpty)
-        intercept[ValueStackUnderflowException] {
+        assertThrows[ValueStackUnderflowException] {
           pop()
         }
       })
@@ -88,10 +88,10 @@ object ValueStackSpec extends TestSuite {
         toList ==> List(1, 2, 4)
         pullOut(2) ==> 1
         toList ==> List(2, 4)
-        intercept[ValueStackUnderflowException] {
+        assertThrows[ValueStackUnderflowException] {
           pullOut(2)
         }
-        intercept[IllegalArgumentException] {
+        assertThrows[IllegalArgumentException] {
           pullOut(-1)
         }
       })
@@ -101,10 +101,10 @@ object ValueStackSpec extends TestSuite {
         peek ==> 3
         peek(1) ==> 2
         peek(2) ==> 1
-        intercept[ValueStackUnderflowException] {
+        assertThrows[ValueStackUnderflowException] {
           peek(3)
         }
-        intercept[IllegalArgumentException] {
+        assertThrows[IllegalArgumentException] {
           pullOut(-1)
         }
       })
@@ -117,10 +117,10 @@ object ValueStackSpec extends TestSuite {
         toList ==> List[Any](1, "2", "3")
         poke(2, "1")
         toList ==> List("1", "2", "3")
-        intercept[ValueStackUnderflowException] {
+        assertThrows[ValueStackUnderflowException] {
           poke(3, 0)
         }
-        intercept[IllegalArgumentException] {
+        assertThrows[IllegalArgumentException] {
           poke(-1, 0)
         }
       })
@@ -131,7 +131,7 @@ object ValueStackSpec extends TestSuite {
         toList ==> List(1, 3, 2)
         pop()
         pop()
-        intercept[ValueStackUnderflowException] {
+        assertThrows[ValueStackUnderflowException] {
           swap()
         }
       })
@@ -141,7 +141,7 @@ object ValueStackSpec extends TestSuite {
         swap3()
         toList ==> List(3, 2, 1)
         pop()
-        intercept[ValueStackUnderflowException] {
+        assertThrows[ValueStackUnderflowException] {
           swap3()
         }
       })
@@ -151,7 +151,7 @@ object ValueStackSpec extends TestSuite {
         swap4()
         toList ==> List(4, 3, 2, 1)
         pop()
-        intercept[ValueStackUnderflowException] {
+        assertThrows[ValueStackUnderflowException] {
           swap4()
         }
       })
@@ -161,7 +161,7 @@ object ValueStackSpec extends TestSuite {
         swap5()
         toList ==> List(5, 4, 3, 2, 1)
         pop()
-        intercept[ValueStackUnderflowException] {
+        assertThrows[ValueStackUnderflowException] {
           swap5()
         }
       })

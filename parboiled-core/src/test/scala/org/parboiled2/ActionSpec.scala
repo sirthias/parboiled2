@@ -93,7 +93,7 @@ object ActionSpec extends TestParserSpec {
       test("`run(F1producingUnit)`")(new TestParser1[Int] {
         def targetRule = rule(push(1) ~ capture(anyOf("XY")) ~ run((x: String) => require(x == "X")) ~ EOI)
         "X" must beMatchedWith(1)
-        intercept[AssertionError]("Y" must beMismatched)
+        assertThrows[AssertionError]("Y" must beMismatched)
       })
 
       test("`run(F2producingValue)`")(new TestParser1[Char] {

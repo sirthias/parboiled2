@@ -16,7 +16,7 @@
 
 package org.parboiled2
 
-import utest.{TestableString as _, *}
+import utest.*
 
 object BasicSpec extends TestParserSpec {
 
@@ -200,11 +200,11 @@ object BasicSpec extends TestParserSpec {
         def TestableString = ParserInput.Empty
         def input          = TestableString
 
-        compileError("""rule { "00" - "5" }""").msg ==> "lower bound must be a single char string"
-        compileError("""rule { "0" - "55" }""").msg ==> "upper bound must be a single char string"
-        compileError("""rule { "" - "5" }""").msg ==> "lower bound must be a single char string"
-        compileError("""rule { "0" - "" }""").msg ==> "upper bound must be a single char string"
-        compileError("""rule { "5" - "1" }""").msg ==> "lower bound must not be > upper bound"
+        assertCompileError("""rule { "00" - "5" }""").msg ==> "lower bound must be a single char string"
+        assertCompileError("""rule { "0" - "55" }""").msg ==> "upper bound must be a single char string"
+        assertCompileError("""rule { "" - "5" }""").msg ==> "lower bound must be a single char string"
+        assertCompileError("""rule { "0" - "" }""").msg ==> "upper bound must be a single char string"
+        assertCompileError("""rule { "5" - "1" }""").msg ==> "lower bound must not be > upper bound"
       })
     }
   }

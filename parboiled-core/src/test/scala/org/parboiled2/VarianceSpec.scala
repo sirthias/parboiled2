@@ -17,7 +17,7 @@
 package org.parboiled2
 
 import org.parboiled2.support.hlist.*
-import utest.{compileError, ArrowAssert}
+import utest.{assertCompileError, ArrowAssert}
 
 //// pure compile-time-only test
 class VarianceSpec {
@@ -53,7 +53,7 @@ class VarianceSpec {
           def A: Rule2[String, Any]   = ???
           def B: PopRule[Int :: HNil] = ???
         }
-        compileError("""class P extends Par { def C = rule { A ~ B } }""").msg ==> "Illegal rule composition"
+        assertCompileError("""class P extends Par { def C = rule { A ~ B } }""").msg ==> "Illegal rule composition"
       }
 
       // invalid example 3
@@ -62,7 +62,7 @@ class VarianceSpec {
           def A: Rule1[String]        = ???
           def B: PopRule[Int :: HNil] = ???
         }
-        compileError("""class P extends Par { def C = rule { A ~ B } }""").msg ==> "Illegal rule composition"
+        assertCompileError("""class P extends Par { def C = rule { A ~ B } }""").msg ==> "Illegal rule composition"
       }
     }
 
@@ -83,7 +83,7 @@ class VarianceSpec {
           def A: Rule0      = ???
           def B: Rule1[Any] = ???
         }
-        compileError("""class P extends Par { def C: Rule1[Int] = rule { A ~ B } }""").msg ==> "type mismatch;.*"
+        assertCompileError("""class P extends Par { def C: Rule1[Int] = rule { A ~ B } }""").msg ==> "type mismatch;.*"
       }
     }
   }
