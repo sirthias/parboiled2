@@ -17,6 +17,7 @@
 package org.parboiled2
 
 import org.parboiled2.support.hlist.HList
+import scala.annotation.tailrec
 
 private[parboiled2] trait ParserMacroMethods { parser: Parser =>
 
@@ -77,6 +78,7 @@ object ParserMacros {
     }
 
     object RuleFromParser {
+      @tailrec
       def dissect(t: Term, targs: List[TypeTree], argss: List[List[Term]]): (Term, List[TypeTree], List[List[Term]]) =
         t.underlyingArgument match {
           case Apply(f, args)      => dissect(f, targs, args :: argss)
