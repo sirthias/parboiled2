@@ -22,9 +22,9 @@ object ErrorReportingSpec extends TestParserSpec {
 
   val tests = Tests {
 
-    "The Parser should properly report errors" - {
+    test("The Parser should properly report errors") {
 
-      "example 1" - new TestParser0 {
+      test("example 1")(new TestParser0 {
         import CharPredicate.UpperAlpha
         val hex = CharPredicate.UpperHexLetter
 
@@ -78,9 +78,9 @@ object ErrorReportingSpec extends TestParserSpec {
             |1 rule mismatched at error location:
             |  /targetRule/ [^def]
             |""")
-      }
+      })
 
-      "for rules with negative syntactic predicates" - new TestParser0 {
+      test("for rules with negative syntactic predicates")(new TestParser0 {
         def targetRule = rule((!"a" ~ ANY | 'z') ~ !foo ~ EOI)
         def foo        = rule("bcd")
 
@@ -100,9 +100,9 @@ object ErrorReportingSpec extends TestParserSpec {
             |1 rule mismatched at error location:
             |  /targetRule/ !foo
             |""")
-      }
+      })
 
-      "for rules with backtick identifiers" - new TestParser0 {
+      test("for rules with backtick identifiers")(new TestParser0 {
         val `this*that` = CharPredicate.Alpha
         def targetRule  = rule(`foo-bar` ~ `this*that` ~ `#hash#` ~ EOI)
         def `foo-bar`   = 'x'
@@ -131,9 +131,9 @@ object ErrorReportingSpec extends TestParserSpec {
             |1 rule mismatched at error location:
             |  /targetRule/ /#hash#/ '#'
             |""")
-      }
+      })
 
-      "if the error location is the newline at line-end" - new TestParser0 {
+      test("if the error location is the newline at line-end")(new TestParser0 {
         def targetRule = rule("abc" ~ EOI)
 
         "ab\nc" must beMismatchedWithErrorMsg("""Invalid input '\n', expected 'c' (line 1, column 3):
@@ -143,9 +143,9 @@ object ErrorReportingSpec extends TestParserSpec {
             |1 rule mismatched at error location:
             |  /targetRule/ "abc":-2 / 'c'
             |""")
-      }
+      })
 
-      "for rules with an explicitly attached name" - new TestParser0 {
+      test("for rules with an explicitly attached name")(new TestParser0 {
         def targetRule = namedRule("foo")("abc".named("prefix") ~ ("def" | "xyz").named("suffix") ~ EOI)
 
         "abx" must beMismatchedWithErrorMsg("""Invalid input 'x', expected 'c' (line 1, column 3):
@@ -164,9 +164,9 @@ object ErrorReportingSpec extends TestParserSpec {
             |  /foo/ suffix:| / "def" / 'd'
             |  /foo/ suffix:| / "xyz" / 'x'
             |""")
-      }
+      })
 
-      "for rules containing `fail`" - new TestParser0 {
+      test("for rules containing `fail`")(new TestParser0 {
         def targetRule = rule("foo" | fail("something cool"))
 
         "x" must beMismatchedWithErrorMsg("""Invalid input 'x', expected something cool (line 1, column 1):
@@ -178,9 +178,9 @@ object ErrorReportingSpec extends TestParserSpec {
             |""")
 
         "foo" must beMatched
-      }
+      })
 
-      "respecting the `errorTraceCollectionLimit`" - new TestParser0 {
+      test("respecting the `errorTraceCollectionLimit`")(new TestParser0 {
         def targetRule                         = rule("a" | 'b' | "c" | "d" | "e" | "f")
         override def errorTraceCollectionLimit = 3
 
@@ -193,9 +193,9 @@ object ErrorReportingSpec extends TestParserSpec {
             |  /targetRule/ | / 'b'
             |  /targetRule/ | / "c" / 'c'
             |""")
-      }
+      })
 
-      "respecting `atomic` markers (example 1)" - new TestParser0 {
+      test("respecting `atomic` markers (example 1)")(new TestParser0 {
         def targetRule = rule(ch('-').* ~ (atomic("foo") | atomic("bar") | atomic("baz")))
 
         "---fox" must beMismatchedWithErrorMsg(
@@ -210,9 +210,9 @@ object ErrorReportingSpec extends TestParserSpec {
             |  /targetRule/ | / atomic / "baz" / 'b'
             |"""
         )
-      }
+      })
 
-      "respecting `atomic` markers (example 2)" - new TestParser0 {
+      test("respecting `atomic` markers (example 2)")(new TestParser0 {
         def targetRule = rule(atomic(ch('a') | 'b'))
 
         "c" must beMismatchedWithErrorMsg("""Invalid input 'c', expected targetRule (line 1, column 1):
@@ -223,9 +223,9 @@ object ErrorReportingSpec extends TestParserSpec {
             |  /targetRule/ atomic / | / 'a'
             |  /targetRule/ atomic / | / 'b'
             |""")
-      }
+      })
 
-      "respecting `quiet` markers" - new TestParser0 {
+      test("respecting `quiet` markers")(new TestParser0 {
         def targetRule = rule("abc" ~ (quiet("dxy") | "def"))
 
         // quiet rule mismatch must be suppressed
@@ -245,9 +245,9 @@ object ErrorReportingSpec extends TestParserSpec {
             |1 rule mismatched at error location:
             |  /targetRule/ |:-2 / quiet:-2 / "dxy":-2 / 'y'
             |""")
-      }
+      })
 
-      "expanding tabs as configured" - new TestParser0 {
+      test("expanding tabs as configured")(new TestParser0 {
         def targetRule = rule(ch('\t').* ~ (atomic("foo") | atomic("bar") | atomic("baz")))
 
         override def errorFormatter = new ErrorFormatter(expandTabs = 4, showTraces = true)
@@ -264,7 +264,7 @@ object ErrorReportingSpec extends TestParserSpec {
             |  /targetRule/ | / atomic / "baz" / 'b'
             |"""
         )
-      }
+      })
     }
   }
 }

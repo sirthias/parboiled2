@@ -25,42 +25,42 @@ object JsonParserSpec extends TestSuite {
 
   val tests = Tests {
 
-    "The JsonParser" - {
-      "parse 'null' to JsNull" - {
+    test("The JsonParser") {
+      test("parse 'null' to JsNull") {
         parse("null") ==> JsNull
       }
-      "parse 'true' to JsTrue" - {
+      test("parse 'true' to JsTrue") {
         parse("true") ==> JsTrue
       }
-      "parse 'false' to JsFalse" - {
+      test("parse 'false' to JsFalse") {
         parse("false") ==> JsFalse
       }
-      "parse '0' to JsNumber" - {
+      test("parse '0' to JsNumber") {
         parse("0") ==> JsNumber(0)
       }
-      "parse '1.23' to JsNumber" - {
+      test("parse '1.23' to JsNumber") {
         parse("1.23") ==> JsNumber(1.23)
       }
-      "parse '-1E10' to JsNumber" - {
+      test("parse '-1E10' to JsNumber") {
         parse("-1E10") ==> JsNumber("-1E+10")
       }
-      "parse '12.34e-10' to JsNumber" - {
+      test("parse '12.34e-10' to JsNumber") {
         parse("12.34e-10") ==> JsNumber("1.234E-9")
       }
-      "parse \"xyz\" to JsString" - {
+      test("parse \"xyz\" to JsString") {
         parse("\"xyz\"") ==> JsString("xyz")
       }
-      "parse escapes in a JsString" - {
+      test("parse escapes in a JsString") {
         parse(""""\"\\/\b\f\n\r\t"""") ==> JsString("\"\\/\b\f\n\r\t")
         parse("\"L\\" + "u00e4nder\"") ==> JsString("Länder")
       }
-      "properly parse a simple JsObject" - (
-        parse(""" { "key" :42, "key2": "value" }""") ==>
-          JsObject("key" -> JsNumber(42), "key2" -> JsString("value"))
+      test("properly parse a simple JsObject")(
+        (parse(""" { "key" :42, "key2": "value" }""") ==>
+          JsObject("key" -> JsNumber(42), "key2" -> JsString("value")))
       )
-      "properly parse a simple JsArray" - (
-        parse("""[null, 1.23 ,{"key":true } ] """) ==>
-          JsArray(JsNull, JsNumber(1.23), JsObject("key" -> JsTrue))
+      test("properly parse a simple JsArray")(
+        (parse("""[null, 1.23 ,{"key":true } ] """) ==>
+          JsArray(JsNull, JsNumber(1.23), JsObject("key" -> JsTrue)))
       )
     }
   }

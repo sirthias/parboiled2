@@ -36,11 +36,11 @@ object ReductionTypeSpec extends TestSuite {
 
   val tests = Tests {
 
-    "Repeating combinators should properly compute their reduction result types" - {
-      "OneOrMore" - { ruleTypeOf(_.OneOrMoreExpr) ==> classOf[Foo2] }
-      "ZeroOrMore" - { ruleTypeOf(_.ZeroOrMoreExpr) ==> classOf[Foo] }
-      "Optional" - { ruleTypeOf(_.OptionalExpr) ==> classOf[Foo] }
-      "Times" - { ruleTypeOf(_.TimesExpr) ==> classOf[Foo2] }
+    test("Repeating combinators should properly compute their reduction result types") {
+      test("OneOrMore") { ruleTypeOf(_.OneOrMoreExpr) ==> classOf[Foo2] }
+      test("ZeroOrMore") { ruleTypeOf(_.ZeroOrMoreExpr) ==> classOf[Foo] }
+      test("Optional") { ruleTypeOf(_.OptionalExpr) ==> classOf[Foo] }
+      test("Times") { ruleTypeOf(_.TimesExpr) ==> classOf[Foo2] }
     }
   }
 

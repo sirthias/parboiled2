@@ -31,14 +31,14 @@ object TailrecSpec extends TestParserSpec {
 
   val tests = Tests {
 
-    "The TailrecParser parser" - {
-      "be able to match 100,000 chars without overflowing the stack" - new TailrecParser {
+    test("The TailrecParser parser") {
+      test("be able to match 100,000 chars without overflowing the stack")(new TailrecParser {
         def targetRule = InputLine
 
         val chars = Array.fill(100000)('x')
         chars(99999) = 'y'
         new String(chars) must beMatched
-      }
+      })
     }
   }
 }

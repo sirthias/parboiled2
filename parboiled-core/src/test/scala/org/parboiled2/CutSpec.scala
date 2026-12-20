@@ -22,8 +22,8 @@ object CutSpec extends TestParserSpec {
 
   val tests = Tests {
 
-    "The `~!~` (cut) operator" - {
-      "work as expected" - new TestParser0 {
+    test("The `~!~` (cut) operator") {
+      test("work as expected")(new TestParser0 {
         def targetRule = rule(foo ~ EOI)
         def foo        = rule("abc" | "a" ~!~ "de" | "axy")
 
@@ -39,7 +39,7 @@ object CutSpec extends TestParserSpec {
             |  /targetRule/ /foo/ |:-1 / "abc":-1 / 'b'
             |  /targetRule/ /foo/ |:-1 / cut:-1 / "de" / 'd'
             |""")
-      }
+      })
     }
   }
 }

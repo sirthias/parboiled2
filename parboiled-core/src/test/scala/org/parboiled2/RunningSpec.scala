@@ -31,42 +31,42 @@ object RunningSpec extends TestSuite {
 
   val tests = Tests {
 
-    "Running a rule should support several notations" - {
+    test("Running a rule should support several notations") {
 
-      "parser.rule.run()" - {
+      test("parser.rule.run()") {
         val p = new TestParser("abb")
         p.A.run() ==> Success(())
       }
 
-      "new Parser(...).rule.run()" - {
+      test("new Parser(...).rule.run()") {
         new TestParser("abb").A.run() ==> Success(())
       }
 
-      "parser.rule(args).run()" - {
+      test("parser.rule(args).run()") {
         val p = new TestParser("ccc")
         p.C(4)(1).run() ==> Success(())
       }
 
-      "parser.rule[targs].run()" - {
+      test("parser.rule[targs].run()") {
         val p = new TestParser("d")
         p.D[String].run() ==> Success(())
       }
 
-      "this.rule.run()" - {
+      test("this.rule.run()") {
         val p = new TestParser("b") {
           override def go() = B.run()
         }
         p.go() ==> Success(())
       }
 
-      "rule(B ~ EOI).run()" - {
+      test("rule(B ~ EOI).run()") {
         val p = new TestParser("bb") {
           override def go() = rule(B ~ EOI).run()
         }
         p.go() ==> Success(())
       }
 
-      "namedRule(B ~ EOI).run()" - {
+      test("namedRule(B ~ EOI).run()") {
         val p = new TestParser("bb") {
           override def go() = namedRule("règle")(B ~ EOI).run()
         }

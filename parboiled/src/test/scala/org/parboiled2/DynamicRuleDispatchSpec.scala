@@ -38,26 +38,26 @@ object DynamicRuleDispatchSpec extends TestSuite {
 
   val tests = Tests {
 
-    "DynamicRuleDispatch" - {
-      "work as expected when selecting from 0 rules" - {
+    test("DynamicRuleDispatch") {
+      test("work as expected when selecting from 0 rules") {
         val (dispatch, ruleNames) = DynamicRuleDispatch[TestParser, HNil]()
         dispatch(new TestParser("a"), "A") ==> "n/a"
         ruleNames ==> Seq()
       }
-      "work as expected when selecting from 1 rule" - {
+      test("work as expected when selecting from 1 rule") {
         val (dispatch, ruleNames) = DynamicRuleDispatch[TestParser, HNil]("A")
         dispatch(new TestParser("a"), "A") ==> "ok"
         dispatch(new TestParser("b"), "B") ==> "n/a"
         ruleNames ==> Seq("A")
       }
-      "work as expected when selecting from 2 rules" - {
+      test("work as expected when selecting from 2 rules") {
         val (dispatch, ruleNames) = DynamicRuleDispatch[TestParser, HNil]("A", "B")
         dispatch(new TestParser("a"), "A") ==> "ok"
         dispatch(new TestParser("b"), "B") ==> "ok"
         dispatch(new TestParser("c"), "C") ==> "n/a"
         ruleNames ==> Seq("A", "B")
       }
-      "work as expected when selecting from 3 rules" - {
+      test("work as expected when selecting from 3 rules") {
         val (dispatch, ruleNames) = DynamicRuleDispatch[TestParser, HNil]("A", "B", "C")
         dispatch(new TestParser("a"), "A") ==> "ok"
         dispatch(new TestParser("b"), "B") ==> "ok"
@@ -65,7 +65,7 @@ object DynamicRuleDispatchSpec extends TestSuite {
         dispatch(new TestParser("d"), "D") ==> "n/a"
         ruleNames ==> Seq("A", "B", "C")
       }
-      "work as expected when selecting from 4 rules" - {
+      test("work as expected when selecting from 4 rules") {
         val (dispatch, ruleNames) = DynamicRuleDispatch[TestParser, HNil]("A", "B", "C", "D")
         dispatch(new TestParser("a"), "A") ==> "ok"
         dispatch(new TestParser("b"), "B") ==> "ok"
@@ -74,7 +74,7 @@ object DynamicRuleDispatchSpec extends TestSuite {
         dispatch(new TestParser("e"), "E") ==> "n/a"
         ruleNames ==> Seq("A", "B", "C", "D")
       }
-      "work as expected when selecting from 5 rules" - {
+      test("work as expected when selecting from 5 rules") {
         val (dispatch, ruleNames) = DynamicRuleDispatch[TestParser, HNil]("A", "B", "C", "D", "E")
         dispatch(new TestParser("a"), "A") ==> "ok"
         dispatch(new TestParser("b"), "B") ==> "ok"

@@ -48,8 +48,8 @@ object CalculatorSpec extends TestParserSpec {
 
   val tests = Tests {
 
-    "The Calculator parser" - {
-      "successfully evaluate simple calculator expression" - new Calculator {
+    test("The Calculator parser") {
+      test("successfully evaluate simple calculator expression")(new Calculator {
         def targetRule = InputLine
 
         "1" must beMatchedWith(1)
@@ -108,7 +108,7 @@ object CalculatorSpec extends TestParserSpec {
             |  /InputLine/ /Expression/ /Term/ /Factor/ |:-3 /Parens/ /Expression/ *:-1 / |:-1 /Term/ /Factor/ | /Parens/ '('
             |"""
         )
-      }
+      })
     }
   }
 }
