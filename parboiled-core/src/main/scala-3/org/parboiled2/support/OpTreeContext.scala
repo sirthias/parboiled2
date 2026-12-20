@@ -1063,6 +1063,7 @@ class OpTreeContext(parser: Expr[Parser])(using Quotes) {
         }
     }
 
+  @tailrec
   private def block(stmts: List[Statement], expr: Term): Term =
     expr match {
       case Block(a, b) => block(stmts ::: a ::: Nil, b)
