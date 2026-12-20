@@ -24,11 +24,11 @@ object CompileDurationTest extends TestParserSpec {
 
   val tests = Tests {
 
-    "The Parser should compile" - {
+    test("The Parser should compile") {
       def combine6(a1: String, a2: String, a3: String, a4: String, a5: String, a6: String): String =
         a1 + a2 + a3 + a4 + a5 + a6
 
-      "`~` combinator" - new TestParser1[String] {
+      test("`~` combinator")(new TestParser1[String] {
         def basicRule: Rule[HNil, String :: HNil] = rule(capture("a"))
         def targetRule                            = rule(
           basicRule ~ basicRule ~ basicRule ~ basicRule ~ basicRule ~ basicRule ~> combine6 _
@@ -39,7 +39,7 @@ object CompileDurationTest extends TestParserSpec {
         "ac" must beMismatched
         "a" must beMismatched
         "b" must beMismatched
-      }
+      })
 
     }
   }

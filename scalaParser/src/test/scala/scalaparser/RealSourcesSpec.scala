@@ -26,43 +26,47 @@ object RealSourcesSpec extends TestSuite {
 
   val tests = Tests {
 
-    "The ScalaParser should successfully parse the following project sources" - {
+    test("The ScalaParser should successfully parse the following project sources") {
 
-      "parboiled2" - checkDir(".")
+      test("parboiled2")(checkDir("."))
 
-      "akka" - checkDir("~/Documents/projects/Akka")
+      test("akka")(checkDir("~/Documents/projects/Akka"))
 
-      "shapeless" - checkDir("~/Documents/forks/shapeless")
+      test("shapeless")(checkDir("~/Documents/forks/shapeless"))
 
-      "spray" - checkDir("~/Documents/projects/spray")
+      test("spray")(checkDir("~/Documents/projects/spray"))
 
-      "scalaz" - checkDir("~/Documents/forks/scalaz")
+      test("scalaz")(checkDir("~/Documents/forks/scalaz"))
 
-      "spire" - checkDir("~/Documents/forks/spire")
+      test("spire")(checkDir("~/Documents/forks/spire"))
 
-      "sbt" - checkDir(
-        "~/Documents/forks/xsbt",
-        "sbt/std/InputWrapper.scala", // unicode escapes
-        "sbt/src/sbt-test",
-        "util/cross/src/main/input_sources"
+      test("sbt")(
+        checkDir(
+          "~/Documents/forks/xsbt",
+          "sbt/std/InputWrapper.scala", // unicode escapes
+          "sbt/src/sbt-test",
+          "util/cross/src/main/input_sources"
+        )
       )
 
-      "scala" - checkDir(
-        "~/Documents/forks/scala",
-        // Not real Scala files
-        "dbuild-meta-json-gen.scala",
-        "genprod.scala",
-        "disabled",                        // don't bother parsing disabled tests
-        "neg",                             // or neg tests
-        "deprecate-early-type-defs.scala", // or deprecated tests
-        // or unicode escapes
-        "test/files/run/literals.scala",
-        "test/files/run/t3835.scala",
-        "test/files/run/richs.scala",
-        // Lots of guys in these folders seem to be borked, skip all of them
-        "test/files/positions",
-        "test/files/presentation",
-        "test/pending"
+      test("scala")(
+        checkDir(
+          "~/Documents/forks/scala",
+          // Not real Scala files
+          "dbuild-meta-json-gen.scala",
+          "genprod.scala",
+          "disabled",                        // don't bother parsing disabled tests
+          "neg",                             // or neg tests
+          "deprecate-early-type-defs.scala", // or deprecated tests
+          // or unicode escapes
+          "test/files/run/literals.scala",
+          "test/files/run/t3835.scala",
+          "test/files/run/richs.scala",
+          // Lots of guys in these folders seem to be borked, skip all of them
+          "test/files/positions",
+          "test/files/presentation",
+          "test/pending"
+        )
       )
     }
   }

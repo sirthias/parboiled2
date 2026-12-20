@@ -24,27 +24,27 @@ object SnippetSpec extends TestSuite {
 
   val tests = Tests {
 
-    "The ScalaParser should properly parse the positive example snippets" - {
+    test("The ScalaParser should properly parse the positive example snippets") {
 
-      "example 001" - {
+      test("example 001") {
         check("package torimatomeru")
       }
 
-      "example 002" - {
+      test("example 002") {
         check("""
             |package torimatomeru
             |
             |package lols""")
       }
 
-      "example 003" - {
+      test("example 003") {
         check("""package torimatomeru
             |import a
             |import b
           """)
       }
 
-      "example 004" - {
+      test("example 004") {
         check("""package torimatomeru
             |
             |import org.parboiled2.ParseError
@@ -57,7 +57,7 @@ object SnippetSpec extends TestSuite {
             |object SyntaxTest extends TestSuite""")
       }
 
-      "example 005" - {
+      test("example 005") {
         check("""object SyntaxTest extends TestSuite{
             |  def check[T](input: String) = {
             |
@@ -65,14 +65,14 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 006" - {
+      test("example 006") {
         check("""object SyntaxTest{
             |  a()
             |  throw 1
             |}""")
       }
 
-      "example 007" - {
+      test("example 007") {
         check("""object SyntaxTest extends TestSuite{
             |  {
             |        println
@@ -81,7 +81,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 002" - {
+      test("example 002") {
         check("""package scalatex
             |
             |
@@ -103,7 +103,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 009" - {
+      test("example 009") {
         check("""object Moo{
             |  a
             |  .b
@@ -112,7 +112,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 010" - {
+      test("example 010") {
         check("""object Moo{
             | filename
             |        .asInstanceOf[Literal]
@@ -120,7 +120,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 011" - {
+      test("example 011") {
         check("""object Cow{
             |  ().mkString
             |
@@ -128,13 +128,13 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 012" - {
+      test("example 012") {
         check("""object O{
             | private[this] val applyMacroFull = 1
             |}""")
       }
 
-      "example 013" - {
+      test("example 013") {
         check("""object O{
             | private[this] def applyMacroFull(c: Context)
             |                      (expr: c.Expr[String],
@@ -145,7 +145,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 014" - {
+      test("example 014") {
         check("""object O{
             |  class DebugFailure extends Exception
             |
@@ -153,7 +153,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 015" - {
+      test("example 015") {
         check("""package torimatomeru
             |
             |package syntax
@@ -163,7 +163,7 @@ object SnippetSpec extends TestSuite {
             |""")
       }
 
-      "example 016" - {
+      test("example 016") {
         check("""object Foo{
             |  0 match {
             |    case A | B => 0
@@ -171,7 +171,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 017" - {
+      test("example 017") {
         check("""object Compiler{
             |
             |  def apply = {
@@ -184,33 +184,33 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 018" - {
+      test("example 018") {
         check("""object O {
             |    A(A(A(A(A(A(A(A())))))))
             |}""")
       }
 
-      "example 019" - {
+      test("example 019") {
         check("""object O{
             |   A(A(A(A(A(A(A(A(A(A(A(A(A(A(A(A())))))))))))))))
             |}""")
       }
 
-      "example 020" - {
+      test("example 020") {
         check("""object L{
             |  a.b = c
             |  a().b = c
             |}      """)
       }
 
-      "example 021" - {
+      test("example 021") {
         check("""object L{
             |  a b c
             |  d = 1
             |}""")
       }
 
-      "example 022" - {
+      test("example 022") {
         check("""/*                     __                                               *\
             |**     ________ ___   / /  ___      __ ____  Scala.js CLI               **
             |**    / __/ __// _ | / /  / _ | __ / // __/  (c) 2013-2014, LAMP/EPFL   **
@@ -223,7 +223,7 @@ object SnippetSpec extends TestSuite {
             |""")
       }
 
-      "example 023" - {
+      test("example 023") {
         check("""object O{
             |  for {
             |      a  <- b
@@ -234,7 +234,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 024" - {
+      test("example 024") {
         check("""object O{
             |  val jarFile =
             |      try { 1 }
@@ -242,13 +242,13 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 025" - {
+      test("example 025") {
         check("""object F{
             |  func{ case _: F => fail }
             |}""")
       }
 
-      "example 026" - {
+      test("example 026") {
         check("""object Foo{
             |    val a = d // g
             |    val b = e // h
@@ -256,7 +256,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 027" - {
+      test("example 027") {
         check("""object L{
             |  x match{
             |    case y.Y(z) => z
@@ -264,7 +264,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 028" - {
+      test("example 028") {
         check("""object K{
             |  val a: B {
             |    val c: D
@@ -274,7 +274,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 029" - {
+      test("example 029") {
         check("""object LOLS{
             |    def run() {}
             |
@@ -282,13 +282,13 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 030" - {
+      test("example 030") {
         check("""object O{
             |  a =:= b.c
             |}""")
       }
 
-      "example 031" - {
+      test("example 031") {
         check("""object K{
             |  a(
             |    1: _*
@@ -296,7 +296,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 032" - {
+      test("example 032") {
         check("""object P{
             |      tree match {
             |        case stats :+ expr  => 1
@@ -304,32 +304,32 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 033" - {
+      test("example 033") {
         check("""object K{
             |  val trueA = 1
             |}""")
       }
 
-      "example 034" - {
+      test("example 034") {
         check("""object K{
             |  val nullo :: cow = 1
             |}""")
       }
 
-      "example 035" - {
+      test("example 035") {
         check("""object K{
             |  val omg_+ = 1
             |}""")
       }
 
-      "example 036" - {
+      test("example 036") {
         check("""object K{
             |  val + = 1
             |  var * = 2
             |}""")
       }
 
-      "example 037" - {
+      test("example 037") {
         check("""object O{
             |  c match {
             |    case b_  => 1
@@ -337,7 +337,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 038" - {
+      test("example 038") {
         check("""trait Basic {
             |  b match {
             |    case C => true; case _ => false
@@ -345,20 +345,20 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 039" - {
+      test("example 039") {
         check("""trait Basic {
             |  !a.b
             |}""")
       }
 
-      "example 040" - {
+      test("example 040") {
         check("""class Parser {
             |  {() => }
             |}
             |""")
       }
 
-      "example 040" - {
+      test("example 040") {
         check("""
             |
             |
@@ -378,19 +378,19 @@ object SnippetSpec extends TestSuite {
           """)
       }
 
-      "example 042" - {
+      test("example 042") {
         check("""object GenJSCode {
             |  code: @switch
             |}""")
       }
 
-      "example 043" - {
+      test("example 043") {
         check("""object B {
             |  { a: L => }
             |}""")
       }
 
-      "example 044" - {
+      test("example 044") {
         check("""object O{
             |  {
             |    val index = 0
@@ -400,21 +400,21 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 045" - {
+      test("example 045") {
         check("""object GenJSCode{
             |  val g: G.this.g.type
             |}
             |""")
       }
 
-      "example 046" - {
+      test("example 046") {
         check("""object K{
             |  class RTTypeTest
             |  private object O
             |}""")
       }
 
-      "example 047" - {
+      test("example 047") {
         check("""object O{
             |  if (eqeq &&
             |
@@ -423,7 +423,7 @@ object SnippetSpec extends TestSuite {
           """)
       }
 
-      "example 048" - {
+      test("example 048") {
         check("""object O{
             |  for(
             |    x <- Nil map
@@ -433,7 +433,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 049" - {
+      test("example 049") {
         check("""object O{
             |  for{
             |    x <- Nil
@@ -444,19 +444,19 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 050" - {
+      test("example 050") {
         check("""object ScopedVar {
             |  def withScopedVars(ass: Seq[_]) = 1
             |}""")
       }
 
-      "example 051" - {
+      test("example 051") {
         check("""abstract class JSASTTest extends DirectTest {
             |  def show: this.type = ()
             |}""")
       }
 
-      "example 052" - {
+      test("example 052") {
         check("""object Traversers {
             |  {
             |        1
@@ -465,52 +465,52 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 053" - {
+      test("example 053") {
         check("""object Utils {
             |  "\\"
             |}
             |""")
       }
 
-      "example 054" - {
+      test("example 054") {
         check("""object F{
             |  this eq that.asInstanceOf[AnyRef]
             |}""")
       }
 
-      "example 055" - {
+      test("example 055") {
         check("""class C{
             |  0x00 <= 2 && 1
             |}
             |""")
       }
 
-      "example 056" - {
+      test("example 056") {
         check("""class Runtime private
           """)
       }
 
-      "example 057" - {
+      test("example 057") {
         check("""object System {
             |  def a[@b T[@b V]] = 1
             |}
             |""")
       }
 
-      "example 058" - {
+      test("example 058") {
         check("""object U{
             |  private val _fragment = fld(Fragment)
             |  _fld = null
             |}""")
       }
 
-      "example 059" - {
+      test("example 059") {
         check("""class Array{
             |  def length_= = 1
             |}""")
       }
 
-      "example 060" - {
+      test("example 060") {
         check("""object K{
             |  def newBuilder =
             |    new B
@@ -519,25 +519,25 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 061" - {
+      test("example 061") {
         check("""trait Function12[-T1, +R]
           """)
       }
 
-      "example 062" - {
+      test("example 062") {
         check("""@a // Don't do this at home!
             |trait B
           """)
       }
 
-      "example 063" - {
+      test("example 063") {
         check("""object T{
             |  type B = { def F: S }
             |}
             |""")
       }
 
-      "example 064" - {
+      test("example 064") {
         check("""
             |object ScalaJSBuild{
             |      (
@@ -547,21 +547,21 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 065" - {
+      test("example 065") {
         check("""trait Writer{
             | '\f'
             |}
           """)
       }
 
-      "example 066" - {
+      test("example 066") {
         check("""object CyclicDependencyException {
             |    def str(info: ResolutionInfo) =
             |      s"${info.resourceName} from: ${info.origins.mkString(", ")}"
             |}""")
       }
 
-      "example 067" - {
+      test("example 067") {
         check("""object OptimizerCore {
             |  tpe match {
             |    case NothingType | _:RecordType=> 1
@@ -569,51 +569,51 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 068" - {
+      test("example 068") {
         check("""class A{
             |  1
             |  () => 1
             |}""")
       }
 
-      "example 069" - {
+      test("example 069") {
         check("""trait ReactorCanReply {
             |  _: InternalReplyReactor =>
             |}""")
       }
 
-      "example 070" - {
+      test("example 070") {
         check("""object G{
             |  def isBefore(pd: SubComponent) = settings.stopBefore
             |  phaseDescriptors sliding 2 collectFirst ()
             |}""")
       }
 
-      "example 071" - {
+      test("example 071") {
         check("""class SymbolLoaders {
             |  type T = ClassPath[AbstractFile]#ClassRep
             |}""")
       }
 
-      "example 072" - {
+      test("example 072") {
         check("""trait ContextErrors {
             |    def isUnaffiliatedExpr = expanded.isInstanceOf[scala.reflect.api.Exprs#Expr[_]]
             |}""")
       }
 
-      "example 073" - {
+      test("example 073") {
         check("""trait Typers{
             |  s"nested ${ if (1) "trait" else "class" }"
             |}""")
       }
 
-      "example 074" - {
+      test("example 074") {
         check("""trait ReflectSetup { this: Global =>
             |  phase = 1
             |}""")
       }
 
-      "example 075" - {
+      test("example 075") {
         check("""trait Predef {
             |  @x
             |  // a
@@ -621,7 +621,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 076" - {
+      test("example 076") {
         check("""object StringContext {
 
               s"${
@@ -634,56 +634,56 @@ object SnippetSpec extends TestSuite {
         """)
       }
 
-      "example 077" - {
+      test("example 077") {
         check("""trait Growable {
             |    +=
             |}""")
       }
 
-      "example 078" - {
+      test("example 078") {
         check("""package immutable {
             |  object O
             |}""")
       }
 
-      "example 079" - {
+      test("example 079") {
         check("""import java.util.concurrent.TimeUnit.{ NANOSECONDS => NANOS, MILLISECONDS => MILLIS }
           """)
       }
 
-      "example 080" - {
+      test("example 080") {
         check("""class FunFinder{
             |  val targetName = s"$name${ if (isModule) "$" else "" }"
             |}""")
       }
 
-      "example 081" - {
+      test("example 081") {
         check("""class AkkaException{
             |  for (i <- 0 until trace.length)
             |    ()
             |}""")
       }
 
-      "example 082" - {
+      test("example 082") {
         check("""object Test4 {
             |    type T = F @field
             |    @BeanProperty val x = 1
             |}""")
       }
 
-      "example 083" - {
+      test("example 083") {
         check("""package `dmacro` {
             |}""")
       }
 
-      "example 084" - {
+      test("example 084") {
         check("""class A {
             |  def fn1 = List apply 1
             |  def fn2 = List apply[Int] 2
             |}""")
       }
 
-      "example 085" - {
+      test("example 085") {
         check("""class C {
             |  def this(x: Int) = {
             |    this();
@@ -692,13 +692,13 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 086" - {
+      test("example 086") {
         check("""trait B[T] {
             |  def f1(a: T): Unit { }
             |}""")
       }
 
-      "example 087" - {
+      test("example 087") {
         check("""object test {
             |  case object Int16 extends SampleFormat1
             |  (1) match {
@@ -707,7 +707,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 088" - {
+      test("example 088") {
         check("""object A {
             |  def x {
             |    implicit lazy val e: Int = 0
@@ -715,7 +715,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 089" - {
+      test("example 089") {
         check("""object test {
             |  for {
             |    n <- A
@@ -732,50 +732,50 @@ object SnippetSpec extends TestSuite {
       //          """
       //        }
 
-      "example 090" - {
+      test("example 090") {
         check("""abstract class Mix___eFoo___wBar_I_ extends Foo___ with Bar_I_    { ; ; f; }
           """)
       }
 
-      "example 091" - {
+      test("example 091") {
         check("""package test2 {
             |object N1M0;
             |}""")
       }
 
-      "example 092" - {
+      test("example 092") {
         check("""class IP extends {
             |  val baz = "bar";
             |} with Foo(() => baz);""")
       }
 
-      "example 093" - {
+      test("example 093") {
         check("""object Test extends App {
             |  val x: C {} = 1
             |}""")
       }
 
-      "example 094" - {
+      test("example 094") {
         check("""trait LensFunctions {
             |  type T = A @> B
             |}""")
       }
 
-      "example 095" - {
+      test("example 095") {
         check("""object ContravariantCoyonedaUsage {
             |  (schwartzian[Vector[String], ccord.I]
             |      (unstructuredData)(v => ccord.k(v(i)))(ccord.fi))
             |}""")
       }
 
-      "example 096" - {
+      test("example 096") {
         check("""object MapTest{
             |  forAll { a: Int ==>> Int =>
             |  }
             |}""")
       }
 
-      "example 097" - {
+      test("example 097") {
         check("""object Test {
             |  def countingDownActor = {
             |    val ms = 1
@@ -786,7 +786,7 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 098" - {
+      test("example 098") {
         check("""object X{
             |  type T = {
             |    ;;;
@@ -798,31 +798,31 @@ object SnippetSpec extends TestSuite {
             |}""")
       }
 
-      "example 099" - {
+      test("example 099") {
         check("""object X{
             |  <div />
             |}""")
       }
 
-      "example 100" - {
+      test("example 100") {
         check("""object X{
             |  <div id="hello" />
             |}""")
       }
 
-      "example 101" - {
+      test("example 101") {
         check("""object X{
             |  <url>https://github.com/lihaoyi/scalatags</url>
             |}""")
       }
 
-      "example 102" - {
+      test("example 102") {
         check("""object X{
             |  <url>{ ;;;1 + 1 }</url>
             |}""")
       }
 
-      "example 103" - {
+      test("example 103") {
         check("""object UserAgentCalculator extends Factory {
             |    for {
             |      userAgent <- userAgent
@@ -838,26 +838,26 @@ object SnippetSpec extends TestSuite {
       //          """
       //        }
 
-      "example 104" - {
+      test("example 104") {
         check("""class HtmlPage {
             |  <meta http-equiv="content-type" content={ 1 }/>
             |} """)
       }
 
-      "example 105" - {
+      test("example 105") {
         check("""object K{
             |  <script> {{</script>
             |}""")
       }
 
-      "example 106" - {
+      test("example 106") {
         check("""object O{
             |  e match { case <title>{ _* }</title> => }
             |}
             |""")
       }
 
-      "example 107" - {
+      test("example 107") {
         check("""object Publish {
             |  val x =
             |    <inceptionYear>2009</inceptionYear>
@@ -871,13 +871,13 @@ object SnippetSpec extends TestSuite {
             |} """)
       }
 
-      "example 108" - {
+      test("example 108") {
         check("""object K{
             |    <foo baz="&amp;dog"/>
             |}""")
       }
 
-      "example 109" - {
+      test("example 109") {
         check("""object X{
             |   pomExtra :=
             |      <url>https://github.com/lihaoyi/scalatags</url>
@@ -903,8 +903,8 @@ object SnippetSpec extends TestSuite {
       }
     }
 
-    "The ScalaParser should properly parse the negative example snippets" - {
-      "example 500" - {
+    test("The ScalaParser should properly parse the negative example snippets") {
+      test("example 500") {
         checkError(
           "packge torimatomeru",
           """Invalid input 'g', expected 'a' (line 1, column 5):

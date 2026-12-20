@@ -22,9 +22,9 @@ object MetaRuleSpec extends TestParserSpec {
 
   val tests = Tests {
 
-    "Rule transformation should be possible" - {
+    test("Rule transformation should be possible") {
 
-      "using vals and `run`" - new TestParser0 {
+      test("using vals and `run`")(new TestParser0 {
         val ab                            = () => rule("ab")
         val cd                            = () => rule("cd")
         def targetRule                    = rule(bracketed(ab) ~ bracketed(cd))
@@ -32,7 +32,7 @@ object MetaRuleSpec extends TestParserSpec {
 
         "[ab][cd]" must beMatched
         "abcd" must beMismatched
-      }
+      })
     }
   }
 }

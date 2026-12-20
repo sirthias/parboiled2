@@ -27,25 +27,34 @@ object CharUtilsSpec extends TestSuite with UTestScalaCheck {
 
   val tests = Tests {
 
-    "CharUtils" - {
-      "hexValue" - forAll(hexChars) { case (i, c) =>
+    test("CharUtils") {
+      test("hexValue")(forAll(hexChars) { case (i, c) =>
         CharUtils.hexValue(c) == i
-      }.checkUTest()
-      "numberOfHexDigits" - forAll { (l: Long) =>
-        CharUtils.numberOfHexDigits(l) == java.lang.Long.toHexString(l).length
-      }
-        .checkUTest()
-      "upperHexString" - forAll { (l: Long) =>
-        CharUtils.upperHexString(l) == java.lang.Long.toHexString(l).toUpperCase
-      }
-        .checkUTest()
-      "lowerHexString" - forAll((l: Long) => CharUtils.lowerHexString(l) == java.lang.Long.toHexString(l))
-        .checkUTest()
-      "numberOfDecimalDigits" - forAll { (l: Long) =>
-        CharUtils.numberOfDecimalDigits(l) == java.lang.Long.toString(l).length
-      }.checkUTest()
-      "signedDecimalString" - forAll((l: Long) => CharUtils.signedDecimalString(l) == java.lang.Long.toString(l))
-        .checkUTest()
+      }.checkUTest())
+      test("numberOfHexDigits")(
+        forAll { (l: Long) =>
+          CharUtils.numberOfHexDigits(l) == java.lang.Long.toHexString(l).length
+        }.checkUTest()
+      )
+      test("upperHexString")(
+        forAll { (l: Long) =>
+          CharUtils.upperHexString(l) == java.lang.Long.toHexString(l).toUpperCase
+        }.checkUTest()
+      )
+      test("lowerHexString")(
+        forAll { (l: Long) =>
+          CharUtils.lowerHexString(l) == java.lang.Long.toHexString(l)
+        }.checkUTest()
+      )
+      test("numberOfDecimalDigits")(
+        forAll { (l: Long) =>
+          CharUtils.numberOfDecimalDigits(l) == java.lang.Long.toString(l).length
+        }.checkUTest()
+      )
+      test("signedDecimalString")(
+        forAll((l: Long) => CharUtils.signedDecimalString(l) == java.lang.Long.toString(l))
+          .checkUTest()
+      )
     }
   }
 }

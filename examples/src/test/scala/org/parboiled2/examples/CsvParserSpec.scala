@@ -23,8 +23,8 @@ object CsvParserSpec extends TestSuite {
 
   val tests = Tests {
 
-    "The CsvParser" - {
-      "correctly parse simple CSV test input" - {
+    test("The CsvParser") {
+      test("correctly parse simple CSV test input") {
         CsvParser {
           """"first_name","last_name","company_name","address","city","county","state","zip","phone1","phone2","email","web"
             |"James","Butt", "Benton, John B Jr","6649 N Blue Gum St","New Orleans","Orleans","LA",70116,"504-621-8927","504-845-1427","jbutt@gmail.com","http://www.bentonjohnbjr.com"

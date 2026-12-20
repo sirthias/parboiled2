@@ -23,9 +23,9 @@ object ValueStackSpec extends TestSuite {
 
   val tests = Tests {
 
-    "The ValueStack should properly support" - {
+    test("The ValueStack should properly support") {
 
-      "push, size, toList" - new TestStack(stackSize = 3) {
+      test("push, size, toList")(new TestStack(stackSize = 3) {
         size ==> 0
         push(42)
         size ==> 1
@@ -37,9 +37,9 @@ object ValueStackSpec extends TestSuite {
         intercept[ValueStackOverflowException] {
           push("overflow")
         }
-      }
+      })
 
-      "pushAll, toHList" - new TestStack(stackSize = 3) {
+      test("pushAll, toHList")(new TestStack(stackSize = 3) {
         pushAll(42 :: "yes" :: 4.5 :: HNil)
         size ==> 3
         toHList[HList]() ==> 42 :: "yes" :: 4.5 :: HNil
@@ -52,9 +52,9 @@ object ValueStackSpec extends TestSuite {
         intercept[IllegalArgumentException] {
           toHList[HList](start = 1, end = 0)
         }
-      }
+      })
 
-      "insert" - new TestStack(stackSize = 4) {
+      test("insert")(new TestStack(stackSize = 4) {
         pushAll(1 :: 2 :: 3 :: HNil)
         insert(2, 1.5)
         toList ==> List(1, 1.5, 2, 3)
@@ -67,9 +67,9 @@ object ValueStackSpec extends TestSuite {
         intercept[ValueStackUnderflowException] {
           insert(5, 0)
         }
-      }
+      })
 
-      "pop" - new TestStack(stackSize = 8) {
+      test("pop")(new TestStack(stackSize = 8) {
         pushAll(1 :: 2 :: 3 :: HNil)
         pop() ==> 3
         toList ==> List(1, 2)
@@ -80,9 +80,9 @@ object ValueStackSpec extends TestSuite {
         intercept[ValueStackUnderflowException] {
           pop()
         }
-      }
+      })
 
-      "pullOut" - new TestStack(stackSize = 8) {
+      test("pullOut")(new TestStack(stackSize = 8) {
         pushAll(1 :: 2 :: 3 :: 4 :: HNil)
         pullOut(1) ==> 3
         toList ==> List(1, 2, 4)
@@ -94,9 +94,9 @@ object ValueStackSpec extends TestSuite {
         intercept[IllegalArgumentException] {
           pullOut(-1)
         }
-      }
+      })
 
-      "peek" - new TestStack(stackSize = 8) {
+      test("peek")(new TestStack(stackSize = 8) {
         pushAll(1 :: 2 :: 3 :: HNil)
         peek ==> 3
         peek(1) ==> 2
@@ -107,9 +107,9 @@ object ValueStackSpec extends TestSuite {
         intercept[IllegalArgumentException] {
           pullOut(-1)
         }
-      }
+      })
 
-      "poke" - new TestStack(stackSize = 8) {
+      test("poke")(new TestStack(stackSize = 8) {
         pushAll(1 :: 2 :: 3 :: HNil)
         poke(0, "3")
         toList ==> List[Any](1, 2, "3")
@@ -123,9 +123,9 @@ object ValueStackSpec extends TestSuite {
         intercept[IllegalArgumentException] {
           poke(-1, 0)
         }
-      }
+      })
 
-      "swap" - new TestStack(stackSize = 8) {
+      test("swap")(new TestStack(stackSize = 8) {
         pushAll(1 :: 2 :: 3 :: HNil)
         swap()
         toList ==> List(1, 3, 2)
@@ -134,9 +134,9 @@ object ValueStackSpec extends TestSuite {
         intercept[ValueStackUnderflowException] {
           swap()
         }
-      }
+      })
 
-      "swap3" - new TestStack(stackSize = 8) {
+      test("swap3")(new TestStack(stackSize = 8) {
         pushAll(1 :: 2 :: 3 :: HNil)
         swap3()
         toList ==> List(3, 2, 1)
@@ -144,9 +144,9 @@ object ValueStackSpec extends TestSuite {
         intercept[ValueStackUnderflowException] {
           swap3()
         }
-      }
+      })
 
-      "swap4" - new TestStack(stackSize = 8) {
+      test("swap4")(new TestStack(stackSize = 8) {
         pushAll(1 :: 2 :: 3 :: 4 :: HNil)
         swap4()
         toList ==> List(4, 3, 2, 1)
@@ -154,9 +154,9 @@ object ValueStackSpec extends TestSuite {
         intercept[ValueStackUnderflowException] {
           swap4()
         }
-      }
+      })
 
-      "swap5" - new TestStack(stackSize = 8) {
+      test("swap5")(new TestStack(stackSize = 8) {
         pushAll(1 :: 2 :: 3 :: 4 :: 5 :: HNil)
         swap5()
         toList ==> List(5, 4, 3, 2, 1)
@@ -164,7 +164,7 @@ object ValueStackSpec extends TestSuite {
         intercept[ValueStackUnderflowException] {
           swap5()
         }
-      }
+      })
 
     }
   }

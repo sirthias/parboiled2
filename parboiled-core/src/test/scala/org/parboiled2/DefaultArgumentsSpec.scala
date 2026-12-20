@@ -29,8 +29,8 @@ object DefaultArgumentsSpec extends TestSuite {
   }
 
   val tests = Tests {
-    "The `push` action" - {
-      "properly handle default arguments" - {
+    test("The `push` action") {
+      test("properly handle default arguments") {
         new Foo("foo").Foo.run() ==> Success(A(0, 2))
       }
     }

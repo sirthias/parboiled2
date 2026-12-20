@@ -21,28 +21,28 @@ import utest.*
 object CharPredicateSpec extends TestSuite {
 
   val tests = Tests {
-    "CharPredicates" - {
+    test("CharPredicates") {
 
-      "correctly mask characters" - {
+      test("correctly mask characters") {
         inspectMask(CharPredicate("4")) ==> "0010000000000000|0000000000000000"
         inspectMask(CharPredicate("a")) ==> "0000000000000000|0000000200000000"
         CharPredicate("&048z{~").toString ==> "CharPredicate.MaskBased(&048z{~)"
         show(CharPredicate("&048z{~")) ==> "&048z{~"
       }
 
-      "support `testAny`" - {
+      test("support `testAny`") {
         assert(
           CharPredicate("abc").matchesAny("0125!") == false,
           CharPredicate("abc").matchesAny("012c5!")
         )
       }
 
-      "support `indexOfFirstMatch`" - {
+      test("support `indexOfFirstMatch`") {
         CharPredicate("abc").indexOfFirstMatch("0125!") ==> -1
         CharPredicate("abc").indexOfFirstMatch("012c5!") ==> 3
       }
 
-      "correctly support non-masked content" - {
+      test("correctly support non-masked content") {
         val colonSlashEOI = CharPredicate(':', '/', EOI)
         assert(
           colonSlashEOI(':'),
@@ -52,18 +52,18 @@ object CharPredicateSpec extends TestSuite {
         )
       }
 
-      "be backed by a mask where possible" - {
+      test("be backed by a mask where possible") {
         CharPredicate('1' to '9').toString ==> "CharPredicate.MaskBased(123456789)"
         (CharPredicate('1' to '3') ++ CharPredicate('5' to '8')).toString ==> "CharPredicate.MaskBased(1235678)"
         (CharPredicate('1' to '3') ++ "5678").toString ==> "CharPredicate.MaskBased(1235678)"
         (CharPredicate('1' to '6') -- CharPredicate('2' to '4')).toString ==> "CharPredicate.MaskBased(156)"
         (CharPredicate('1' to '6') -- "234").toString ==> "CharPredicate.MaskBased(156)"
       }
-      "be backed by an array where possible" - {
+      test("be backed by an array where possible") {
         CharPredicate("abcäüö").toString ==> "CharPredicate.ArrayBased(abcäöü)"
         (CharPredicate("abcäüö") -- "äö").toString ==> "CharPredicate.ArrayBased(abcü)"
       }
-      "be backed by a range where possible" - {
+      test("be backed by a range where possible") {
         CharPredicate(
           '1' to 'Ä'
         ).toString ==> "CharPredicate.RangeBased(start = 1, end = Ä, step = 1, inclusive = true)"

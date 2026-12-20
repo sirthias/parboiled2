@@ -32,8 +32,8 @@ object AlienPackageParserSpec extends TestSuite {
   }
 
   val tests = Tests {
-    "Parsers in files that dont explicitly import org.parboiled2._" - {
-      "compile" - {
+    test("Parsers in files that dont explicitly import org.parboiled2._") {
+      test("compile") {
         new FooParser("foo123").Go.run() ==> Success("foo123")
       }
     }

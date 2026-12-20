@@ -38,8 +38,8 @@ object RunSubParserSpec extends TestParserSpec {
 
   val tests = Tests {
 
-    "`runSubParser` should" - {
-      "work as expected" - new ParserWithSubParser {
+    test("`runSubParser` should") {
+      test("work as expected")(new ParserWithSubParser {
         def targetRule = InputLine
 
         "12" must beMatchedWith(12)
@@ -54,7 +54,7 @@ object RunSubParserSpec extends TestParserSpec {
             |  /InputLine/ +:-5 / runSubParser /IntNumber/ capture / + / Digit:<CharPredicate>
             |"""
         )
-      }
+      })
     }
   }
 }

@@ -22,9 +22,9 @@ object CustomCharAndStringExpansionSpec extends TestParserSpec {
 
   val tests = Tests {
 
-    "The parser" - {
+    test("The parser") {
 
-      "allow for custom char expansion" - new TestParser0 {
+      test("allow for custom char expansion")(new TestParser0 {
         implicit def chWithX(c: Char): Rule0 =
           if (c == EOI) rule(ch(EOI)) else rule(ch(c) ~ ch('x'))
 
@@ -32,9 +32,9 @@ object CustomCharAndStringExpansionSpec extends TestParserSpec {
 
         "axbx" must beMatched
         "ab" must beMismatched
-      }
+      })
 
-      "allow for custom string expansion" - new TestParser0 {
+      test("allow for custom string expansion")(new TestParser0 {
         implicit def wspStr(s: String): Rule0 =
           rule {
             str(s) ~ zeroOrMore(' ')
@@ -45,7 +45,7 @@ object CustomCharAndStringExpansionSpec extends TestParserSpec {
         "foobar" must beMatched
         "foo   bar" must beMatched
         "foo" must beMismatched
-      }
+      })
     }
   }
 }
