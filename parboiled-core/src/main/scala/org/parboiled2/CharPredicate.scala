@@ -156,7 +156,7 @@ object CharPredicate {
         case Empty                => this
         case _ if this == Empty   => that
         case MaskBased(low, high) => MaskBased(lowMask | low, highMask | high)
-        case _                    => this or that
+        case _                    => this.or(that)
       }
 
     def ++(chars: Seq[Char]): CharPredicate =
@@ -172,13 +172,13 @@ object CharPredicate {
         case Empty                => this
         case _ if this == Empty   => this
         case MaskBased(low, high) => MaskBased(lowMask & ~low, highMask & ~high)
-        case _                    => this andNot that
+        case _                    => this.andNot(that)
       }
 
     def --(chars: Seq[Char]): CharPredicate =
       if (this != Empty)
         chars.foldLeft(this: CharPredicate) {
-          case (_: MaskBased, c) if unmaskable(c)  => this andNot new ArrayBased(chars.toArray)
+          case (_: MaskBased, c) if unmaskable(c)  => this.andNot(new ArrayBased(chars.toArray))
           case (MaskBased(low, high), c) if c < 64 => MaskBased(low & ~(1L << c), high)
           case (MaskBased(low, high), c)           => MaskBased(low, high & ~(1L << c))
           case (x, _)                              => x // once the fold acc is not a MaskBased we are done
@@ -190,7 +190,7 @@ object CharPredicate {
         case Empty                => Empty
         case _ if this == Empty   => Empty
         case MaskBased(low, high) => MaskBased(lowMask & low, highMask & high)
-        case _                    => this and that
+        case _                    => this.and(that)
       }
 
     def size: Int = java.lang.Long.bitCount(lowMask) + java.lang.Long.bitCount(highMask)
@@ -226,7 +226,7 @@ object CharPredicate {
     def ++(that: CharPredicate): CharPredicate =
       that match {
         case Empty => this
-        case _     => this or that
+        case _     => this.or(that)
       }
 
     def ++(other: Seq[Char]): CharPredicate = if (other.nonEmpty) this ++ CharPredicate(other) else this
@@ -234,7 +234,7 @@ object CharPredicate {
     def --(that: CharPredicate): CharPredicate =
       that match {
         case Empty => this
-        case _     => this andNot that
+        case _     => this.andNot(that)
       }
 
     def --(other: Seq[Char]): CharPredicate = if (other.nonEmpty) this -- CharPredicate(other) else this
@@ -242,7 +242,7 @@ object CharPredicate {
     def intersect(that: CharPredicate): CharPredicate =
       that match {
         case Empty => Empty
-        case _     => this and that
+        case _     => this.and(that)
       }
 
     override def toString(): String =
@@ -261,7 +261,7 @@ object CharPredicate {
       that match {
         case Empty         => this
         case x: ArrayBased => this ++ x.chars.toIndexedSeq
-        case _             => this or that
+        case _             => this.or(that)
       }
 
     def ++(other: Seq[Char]): CharPredicate =
@@ -272,7 +272,7 @@ object CharPredicate {
       that match {
         case Empty         => this
         case x: ArrayBased => this -- x.chars.toIndexedSeq
-        case _             => this andNot that
+        case _             => this.andNot(that)
       }
 
     def --(other: Seq[Char]): ArrayBased =
@@ -285,7 +285,7 @@ object CharPredicate {
       that match {
         case Empty         => Empty
         case x: ArrayBased => new ArrayBased(chars.intersect(x.chars))
-        case _             => this and that
+        case _             => this.and(that)
       }
 
     override def toString(): String = "CharPredicate.ArrayBased(" + new String(chars) + ')'
@@ -324,7 +324,7 @@ object CharPredicate {
       that match {
         case Empty                  => Empty
         case General(thatPredicate) => from(c => predicate(c) && that(c))
-        case _                      => this and that
+        case _                      => this.and(that)
       }
 
     override def toString(): String = "CharPredicate.General@" + System.identityHashCode(this)

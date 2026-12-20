@@ -209,7 +209,7 @@ abstract class Parser(initialValueStackSize: Int = 16, maxValueStackSize: Int = 
     val c = _cursor
     if (c < _inputLength) {
       _cursor = c + 1
-      _cursorChar = if ((c + 1) == _inputLength) EOI else input charAt (c + 1)
+      _cursorChar = if ((c + 1) == _inputLength) EOI else input.charAt(c + 1)
     }
     true
   }
@@ -355,7 +355,7 @@ abstract class Parser(initialValueStackSize: Int = 16, maxValueStackSize: Int = 
         catch {
           case Parser.StartTracingException =>
             import RuleTrace.*
-            __bubbleUp(NonTerminal(StringMatch(string), -ix) :: Nil, CharMatch(string charAt ix))
+            __bubbleUp(NonTerminal(StringMatch(string), -ix) :: Nil, CharMatch(string.charAt(ix)))
         }
     else true
 
@@ -382,7 +382,7 @@ abstract class Parser(initialValueStackSize: Int = 16, maxValueStackSize: Int = 
         catch {
           case Parser.StartTracingException =>
             import RuleTrace.*
-            __bubbleUp(NonTerminal(IgnoreCaseString(string), -ix) :: Nil, IgnoreCaseChar(string charAt ix))
+            __bubbleUp(NonTerminal(IgnoreCaseString(string), -ix) :: Nil, IgnoreCaseChar(string.charAt(ix)))
         }
     else true
 
