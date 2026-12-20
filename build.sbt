@@ -61,7 +61,9 @@ val commonSettings = Seq(
           "8"
         )
       case Some((3, _)) =>
-        Nil
+        Seq(
+          "-Wconf:msg=it should not be used as infix operator:error"
+        )
       case x => sys.error(s"unsupported scala version: $x")
     }
   },
