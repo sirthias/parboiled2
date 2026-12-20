@@ -32,15 +32,31 @@ object Base64ParsingSpec extends TestSuite {
 
   val tests = Tests {
 
-    "Base64Parsing" - {
-      "enable parsing of RFC2045 Strings" - test("rfc2045String", Base64.rfc2045())
-      "enable parsing of RFC2045 Blocks" - test("rfc2045Block", Base64.rfc2045())
-      "enable parsing of custom-Base64 Strings" - test("base64CustomString", Base64.custom())
-      "enable parsing of custom-Base64 Blocks" - test("base64CustomBlock", Base64.custom())
-      "reject RFC2045 Strings with trailing garbage" - testTrailingGarbage("rfc2045String", Base64.rfc2045())
-      "reject RFC2045 Blocks with trailing garbage" - testTrailingGarbage("rfc2045Block", Base64.rfc2045())
-      "reject custom-Base64 Strings with trailing garbage" - testTrailingGarbage("base64CustomString", Base64.custom())
-      "reject custom-Base64 Blocks with trailing garbage" - testTrailingGarbage("base64CustomBlock", Base64.custom())
+    test("Base64Parsing") {
+      test("enable parsing of RFC2045 Strings")(
+        test1("rfc2045String", Base64.rfc2045())
+      )
+      test("enable parsing of RFC2045 Blocks")(
+        test1("rfc2045Block", Base64.rfc2045())
+      )
+      test("enable parsing of custom-Base64 Strings")(
+        test1("base64CustomString", Base64.custom())
+      )
+      test("enable parsing of custom-Base64 Blocks")(
+        test1("base64CustomBlock", Base64.custom())
+      )
+      test("reject RFC2045 Strings with trailing garbage")(
+        testTrailingGarbage("rfc2045String", Base64.rfc2045())
+      )
+      test("reject RFC2045 Blocks with trailing garbage")(
+        testTrailingGarbage("rfc2045Block", Base64.rfc2045())
+      )
+      test("reject custom-Base64 Strings with trailing garbage")(
+        testTrailingGarbage("base64CustomString", Base64.custom())
+      )
+      test("reject custom-Base64 Blocks with trailing garbage")(
+        testTrailingGarbage("base64CustomBlock", Base64.custom())
+      )
     }
 
   }
@@ -62,7 +78,7 @@ object Base64ParsingSpec extends TestSuite {
       def failure(error: Throwable): Result            = throw error
     }
 
-  def test(ruleName: String, base64: Base64): Unit =
+  def test1(ruleName: String, base64: Base64): Unit =
     (1 to 100).foreach { x =>
       val string  = randomChars(x)
       val encoded = base64.encodeToString(string.getBytes(UTF8), lineSep = false)
@@ -75,6 +91,6 @@ object Base64ParsingSpec extends TestSuite {
       val string  = randomChars(x)
       val encoded = base64.encodeToString(string.getBytes(UTF8), lineSep = false) + "!"
       val parser  = testParser(encoded)
-      intercept[ParseError](dispatch(parser, ruleName))
+      assertThrows[ParseError](dispatch(parser, ruleName))
     }
 }
